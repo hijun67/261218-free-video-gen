@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>무료 AI 영상생성 GitHub 소스 20선</title>
+<meta name="description" content="무료로 쓸 수 있는 오픈소스 AI 영상생성 모델·도구·자동 제작 프로젝트 20개 모음. 라이선스와 필요 VRAM 포함.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0d1117;color:#e6edf3;font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif;line-height:1.6}
+header{padding:56px 20px 28px;text-align:center;background:linear-gradient(180deg,#161b22,#0d1117)}
+header h1{font-size:clamp(26px,5vw,42px);margin-bottom:10px}
+header p{color:#8b949e;max-width:680px;margin:0 auto}
+.controls{position:sticky;top:0;background:rgba(13,17,23,.92);backdrop-filter:blur(8px);padding:14px 20px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;z-index:10;border-bottom:1px solid #21262d}
+.controls input{background:#161b22;border:1px solid #30363d;color:#e6edf3;border-radius:999px;padding:10px 18px;min-width:min(320px,80vw);font-size:15px;outline:none}
+.controls input:focus{border-color:#f0883e}
+.fbtn{background:#161b22;border:1px solid #30363d;color:#e6edf3;border-radius:999px;padding:10px 18px;cursor:pointer;font-size:14px}
+.fbtn.active{background:#f0883e;border-color:#f0883e;color:#0d1117;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;max-width:1240px;margin:0 auto;padding:28px 20px 10px}
+.card{background:#161b22;border:1px solid #21262d;border-radius:16px;padding:22px;position:relative;transition:border-color .15s,transform .15s}
+.card:hover{border-color:#f0883e;transform:translateY(-2px)}
+.num{color:#f0883e;font-weight:800;font-size:13px;letter-spacing:2px}
+.card h2{font-size:21px;margin:4px 0 2px}
+.repo{color:#58a6ff;text-decoration:none;font-size:14px;word-break:break-all}
+.repo:hover{text-decoration:underline}
+.card p{color:#c9d1d9;font-size:14.5px;margin:12px 0}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.badge{background:#21262d;border:1px solid #30363d;border-radius:8px;padding:3px 10px;font-size:12.5px;color:#8b949e}
+.badge.warn{background:#3d2e00;border-color:#9e6a03;color:#f0c040;font-weight:700}
+.tag{display:inline-block;background:rgba(240,136,62,.12);color:#f0883e;border-radius:999px;padding:2px 10px;font-size:12px;margin:0 4px 4px 0}
+.empty{display:none;text-align:center;color:#8b949e;padding:60px 20px}
+footer{text-align:center;color:#8b949e;font-size:13px;padding:36px 20px 48px;max-width:760px;margin:0 auto}
+@media(max-width:480px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<h1>🎬 무료 AI 영상생성 GitHub 소스 20선</h1>
+<p>돈 내지 않고 내 컴퓨터에서 돌릴 수 있는 오픈소스 영상생성 모델, 실행 도구, 쇼츠 자동 제작 프로젝트를 모았습니다. 라이선스와 필요 그래픽카드 메모리(VRAM)를 함께 확인하세요.</p>
+</header>
+<div class="controls">
+<input id="q" type="search" placeholder="검색: 이름, 특징, 라이선스…">
+<button class="fbtn active" data-f="all">전체 20</button>
+<button class="fbtn" data-f="model">영상생성 모델</button>
+<button class="fbtn" data-f="tool">실행 도구</button>
+<button class="fbtn" data-f="edit">자동 제작·편집</button>
+</div>
+<main class="grid" id="grid">
+    <article class="card" data-cat="model" data-search="wan 2.2 wan-video/wan2.2 알리바바가 공개한 오픈 영상생성 모델로, 현재 로컬 영상생성의 사실상 표준으로 꼽힙니다. moe 구조의 a14b 모델과 가벼운 5b 모델이 있어 그래픽카드 사양에 맞춰 고를 수 있습니다. 텍스트→영상, 이미지→영상 모두 지원하고 움직임과 인물 표현이 자연스러운 편입니다. apache-2.0이라 상업적 사용도 자유롭습니다. 텍스트→영상 이미지→영상 720p">
+      <div class="num">01</div>
+      <h2>Wan 2.2</h2>
+      <a class="repo" href="https://github.com/Wan-Video/Wan2.2" target="_blank" rel="noopener">Wan-Video/Wan2.2 ↗</a>
+      <p>알리바바가 공개한 오픈 영상생성 모델로, 현재 로컬 영상생성의 사실상 표준으로 꼽힙니다. MoE 구조의 A14B 모델과 가벼운 5B 모델이 있어 그래픽카드 사양에 맞춰 고를 수 있습니다. 텍스트→영상, 이미지→영상 모두 지원하고 움직임과 인물 표현이 자연스러운 편입니다. Apache-2.0이라 상업적 사용도 자유롭습니다.</p>
+      <div class="meta"><span class="badge">Apache-2.0</span><span class="badge">VRAM 8GB+ (5B) / 24GB+ (A14B)</span></div>
+      <div class="tags"><span class="tag">텍스트→영상</span><span class="tag">이미지→영상</span><span class="tag">720p</span></div>
+    </article>
+    <article class="card" data-cat="model" data-search="ltx-2.5 / ltx-video lightricks/ltx-2 lightricks의 ltx 계열 최신 모델로, 영상과 소리(효과음·대사)를 한 번에 생성하는 것이 강점입니다. 증류(distilled) 모델은 적은 스텝으로 빠르게 뽑혀 쇼츠 제작에 유리합니다. 양자화 가중치를 쓰면 16~24gb 그래픽카드에서도 돌릴 수 있습니다. 연매출 1,000만 달러 미만이면 무료로 상업 이용이 가능합니다. 영상+오디오 동시 빠른 생성 comfyui">
+      <div class="num">02</div>
+      <h2>LTX-2.5 / LTX-Video</h2>
+      <a class="repo" href="https://github.com/Lightricks/LTX-2" target="_blank" rel="noopener">Lightricks/LTX-2 ↗</a>
+      <p>Lightricks의 LTX 계열 최신 모델로, 영상과 소리(효과음·대사)를 한 번에 생성하는 것이 강점입니다. 증류(distilled) 모델은 적은 스텝으로 빠르게 뽑혀 쇼츠 제작에 유리합니다. 양자화 가중치를 쓰면 16~24GB 그래픽카드에서도 돌릴 수 있습니다. 연매출 1,000만 달러 미만이면 무료로 상업 이용이 가능합니다.</p>
+      <div class="meta"><span class="badge">LTX Community (연매출 $10M 미만 무료 상업)</span><span class="badge">VRAM 16~24GB (양자화)</span></div>
+      <div class="tags"><span class="tag">영상+오디오 동시</span><span class="tag">빠른 생성</span><span class="tag">ComfyUI</span></div>
+    </article>
+    <article class="card" data-cat="model" data-search="cogvideox zai-org/cogvideo 중국 zhipu ai(z.ai)의 영상생성 모델로, 2b와 5b 두 가지 크기가 있습니다. 가벼워서 낮은 사양 그래픽카드에서도 시작하기 좋습니다. 6~10초 클립 생성에 강하고 diffusers·comfyui 연동이 잘 돼 있습니다. 입문용으로 부담 없이 테스트하기 좋은 모델입니다. 가벼움 텍스트→영상 이미지→영상">
+      <div class="num">03</div>
+      <h2>CogVideoX</h2>
+      <a class="repo" href="https://github.com/zai-org/CogVideo" target="_blank" rel="noopener">zai-org/CogVideo ↗</a>
+      <p>중국 Zhipu AI(Z.ai)의 영상생성 모델로, 2B와 5B 두 가지 크기가 있습니다. 가벼워서 낮은 사양 그래픽카드에서도 시작하기 좋습니다. 6~10초 클립 생성에 강하고 Diffusers·ComfyUI 연동이 잘 돼 있습니다. 입문용으로 부담 없이 테스트하기 좋은 모델입니다.</p>
+      <div class="meta"><span class="badge">Apache-2.0 (2B) / 자체 라이선스 (5B)</span><span class="badge">VRAM 4GB+ (2B) / 10GB+ (5B)</span></div>
+      <div class="tags"><span class="tag">가벼움</span><span class="tag">텍스트→영상</span><span class="tag">이미지→영상</span></div>
+    </article>
+    <article class="card" data-cat="model" data-search="hunyuanvideo-1.5 tencent-hunyuan/hunyuanvideo-1.5 텐센트의 8.3b 영상생성 모델로, 소비자용 그래픽카드에서도 돌아가도록 가볍게 설계됐습니다. 텍스트→영상과 이미지→영상을 지원하고 1080p 초해상도 모델도 함께 제공됩니다. ⚠️ 주의: 라이선스가 한국·eu·영국을 제외하므로 한국에서 상업적으로 쓰면 안 됩니다. 기술 참고·해외 사용 목적이 아니면 다른 모델을 권장합니다. 8.3b 480p/720p 1080p 업스케일">
+      <div class="num">04</div>
+      <h2>HunyuanVideo-1.5</h2>
+      <a class="repo" href="https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5" target="_blank" rel="noopener">Tencent-Hunyuan/HunyuanVideo-1.5 ↗</a>
+      <p>텐센트의 8.3B 영상생성 모델로, 소비자용 그래픽카드에서도 돌아가도록 가볍게 설계됐습니다. 텍스트→영상과 이미지→영상을 지원하고 1080p 초해상도 모델도 함께 제공됩니다. ⚠️ 주의: 라이선스가 한국·EU·영국을 제외하므로 한국에서 상업적으로 쓰면 안 됩니다. 기술 참고·해외 사용 목적이 아니면 다른 모델을 권장합니다.</p>
+      <div class="meta"><span class="badge warn">Tencent Hunyuan Community ⚠️ 한국 제외</span><span class="badge">VRAM 14GB+ (오프로드)</span></div>
+      <div class="tags"><span class="tag">8.3B</span><span class="tag">480p/720p</span><span class="tag">1080p 업스케일</span></div>
+    </article>
+    <article class="card" data-cat="model" data-search="open-sora hpcaitech/open-sora openai sora를 오픈소스로 재현하려는 대표 프로젝트로, 추론뿐 아니라 학습 코드와 데이터 처리 파이프라인까지 공개돼 있습니다. 모델을 직접 학습·파인튜닝해보고 싶은 연구자에게 적합합니다. 다만 요구 사양이 높아 일반 pc에서 바로 쓰기는 어렵습니다. 영상생성 원리를 공부하는 용도로 가치가 큽니다. 오픈소스 sora 학습 코드 공개 연구용">
+      <div class="num">05</div>
+      <h2>Open-Sora</h2>
+      <a class="repo" href="https://github.com/hpcaitech/Open-Sora" target="_blank" rel="noopener">hpcaitech/Open-Sora ↗</a>
+      <p>OpenAI Sora를 오픈소스로 재현하려는 대표 프로젝트로, 추론뿐 아니라 학습 코드와 데이터 처리 파이프라인까지 공개돼 있습니다. 모델을 직접 학습·파인튜닝해보고 싶은 연구자에게 적합합니다. 다만 요구 사양이 높아 일반 PC에서 바로 쓰기는 어렵습니다. 영상생성 원리를 공부하는 용도로 가치가 큽니다.</p>
+      <div class="meta"><span class="badge">Apache-2.0</span><span class="badge">VRAM 고사양 (학습·추론 모두 무거움)</span></div>
+      <div class="tags"><span class="tag">오픈소스 Sora</span><span class="tag">학습 코드 공개</span><span class="tag">연구용</span></div>
+    </article>
+    <article class="card" data-cat="model" data-search="magi-1 magi1 sandai/sand-ai sand ai 자동회귀 autoregressive 청크 24프레임 긴 영상 스트리밍 장면 전환 이미지→영상 sand ai가 공개한 자동회귀(autoregressive) 방식 영상생성 모델로, 24프레임 단위 청크를 차례로 이어 붙여 분 단위 긴 영상을 만듭니다. 이미지→영상과 텍스트→영상을 모두 지원하고 청크마다 프롬프트를 줘 장면 전환을 자연스럽게 만들 수 있습니다. 24b 원본과 함께 증류(distill)·fp8 양자화한 4.5b 모델이 공개돼 rtx 4090 한 장에서도 돌릴 수 있습니다. apache-2.0이라 상업 이용이 자유롭습니다. 자동회귀 청크 생성 긴 영상">
+      <div class="num">06</div>
+      <h2>MAGI-1</h2>
+      <a class="repo" href="https://github.com/SandAI-org/MAGI-1" target="_blank" rel="noopener">SandAI-org/MAGI-1 ↗</a>
+      <p>Sand AI가 공개한 자동회귀(autoregressive) 방식 영상생성 모델로, 24프레임 단위 청크를 차례로 이어 붙여 분 단위 긴 영상을 만듭니다. 이미지→영상과 텍스트→영상을 모두 지원하고 청크마다 프롬프트를 줘 장면 전환을 자연스럽게 만들 수 있습니다. 24B 원본과 함께 증류(distill)·fp8 양자화한 4.5B 모델이 공개돼 RTX 4090 한 장에서도 돌릴 수 있습니다. Apache-2.0이라 상업 이용이 자유롭습니다.</p>
+      <div class="meta"><span class="badge">Apache-2.0</span><span class="badge">VRAM 24GB+ (4.5B) / 12GB+ (4.5B distill+fp8)</span></div>
+      <div class="tags"><span class="tag">자동회귀 청크 생성</span><span class="tag">긴 영상</span><span class="tag">이미지→영상</span></div>
+    </article>
+    <article class="card" data-cat="tool" data-search="framepack lllyasviel/framepack controlnet 개발자 lllyasviel이 만든 저사양 영상생성 도구로, 6gb 그래픽카드에서도 긴 영상을 만들 수 있습니다. 이미지 한 장을 넣으면 그 장면이 이어지는 영상을 생성합니다. 노트북 gpu로도 ai 영상을 시작할 수 있게 해준 프로젝트로 유명합니다. 사양이 낮은 pc라면 가장 먼저 추천합니다. 저사양 긴 영상 이미지→영상">
+      <div class="num">07</div>
+      <h2>FramePack</h2>
+      <a class="repo" href="https://github.com/lllyasviel/FramePack" target="_blank" rel="noopener">lllyasviel/FramePack ↗</a>
+      <p>ControlNet 개발자 lllyasviel이 만든 저사양 영상생성 도구로, 6GB 그래픽카드에서도 긴 영상을 만들 수 있습니다. 이미지 한 장을 넣으면 그 장면이 이어지는 영상을 생성합니다. 노트북 GPU로도 AI 영상을 시작할 수 있게 해준 프로젝트로 유명합니다. 사양이 낮은 PC라면 가장 먼저 추천합니다.</p>
+      <div class="meta"><span class="badge">Apache-2.0</span><span class="badge">VRAM 6GB부터 가능</span></div>
+      <div class="tags"><span class="tag">저사양</span><span class="tag">긴 영상</span><span class="tag">이미지→영상</span></div>
+    </article>
+    <article class="card" data-cat="model" data-search="animatediff guoyww/animatediff stable diffusion 이미지에 움직임을 입혀주는 모션 모듈 방식의 고전적인 영상생성 도구입니다. 기존 sd 모델·lora를 그대로 활용할 수 있어 애니메이션·캐릭터 영상에 강합니다. comfyui 워크플로가 풍부해 자료가 많습니다. 최신 대형 모델보다 품질은 낮지만 가볍고 자유도가 높습니다. stable diffusion 연동 모션 모듈 lora">
+      <div class="num">08</div>
+      <h2>AnimateDiff</h2>
+      <a class="repo" href="https://github.com/guoyww/AnimateDiff" target="_blank" rel="noopener">guoyww/AnimateDiff ↗</a>
+      <p>Stable Diffusion 이미지에 움직임을 입혀주는 모션 모듈 방식의 고전적인 영상생성 도구입니다. 기존 SD 모델·LoRA를 그대로 활용할 수 있어 애니메이션·캐릭터 영상에 강합니다. ComfyUI 워크플로가 풍부해 자료가 많습니다. 최신 대형 모델보다 품질은 낮지만 가볍고 자유도가 높습니다.</p>
+      <div class="meta"><span class="badge">Apache-2.0</span><span class="badge">VRAM 8GB+</span></div>
+      <div class="tags"><span class="tag">Stable Diffusion 연동</span><span class="tag">모션 모듈</span><span class="tag">LoRA</span></div>
+    </article>
+    <article class="card" data-cat="model" data-search="stable video diffusion stability-ai/generative-models stability ai의 이미지→영상 모델로, 사진 한 장을 짧은 영상으로 움직이게 만듭니다. svd-xt는 25프레임까지 생성할 수 있습니다. 출시된 지 오래돼 도구 연동과 자료가 풍부합니다. 라이선스 조건(연매출 기준 등)은 사용 전에 확인하세요. 이미지→영상 svd-xt 25프레임">
+      <div class="num">09</div>
+      <h2>Stable Video Diffusion</h2>
+      <a class="repo" href="https://github.com/Stability-AI/generative-models" target="_blank" rel="noopener">Stability-AI/generative-models ↗</a>
+      <p>Stability AI의 이미지→영상 모델로, 사진 한 장을 짧은 영상으로 움직이게 만듭니다. SVD-XT는 25프레임까지 생성할 수 있습니다. 출시된 지 오래돼 도구 연동과 자료가 풍부합니다. 라이선스 조건(연매출 기준 등)은 사용 전에 확인하세요.</p>
+      <div class="meta"><span class="badge">Stability Community License</span><span class="badge">VRAM 12GB+</span></div>
+      <div class="tags"><span class="tag">이미지→영상</span><span class="tag">SVD-XT</span><span class="tag">25프레임</span></div>
+    </article>
+    <article class="card" data-cat="model" data-search="videocrafter videocrafter/videocrafter 텍스트→영상과 이미지→영상을 모두 지원하는 오픈 영상생성 모델 시리즈입니다. videocrafter2는 고품질 클립 생성을 목표로 개선된 버전입니다. 학술 연구 기반이라 코드 구조를 공부하기 좋습니다. 상업 이용 전에는 저장소의 라이선스를 꼭 확인하세요. 텍스트→영상 이미지→영상 연구 기반">
+      <div class="num">10</div>
+      <h2>VideoCrafter</h2>
+      <a class="repo" href="https://github.com/VideoCrafter/VideoCrafter" target="_blank" rel="noopener">VideoCrafter/VideoCrafter ↗</a>
+      <p>텍스트→영상과 이미지→영상을 모두 지원하는 오픈 영상생성 모델 시리즈입니다. VideoCrafter2는 고품질 클립 생성을 목표로 개선된 버전입니다. 학술 연구 기반이라 코드 구조를 공부하기 좋습니다. 상업 이용 전에는 저장소의 라이선스를 꼭 확인하세요.</p>
+      <div class="meta"><span class="badge">저장소 라이선스 확인 필요</span><span class="badge">VRAM 12GB+</span></div>
+      <div class="tags"><span class="tag">텍스트→영상</span><span class="tag">이미지→영상</span><span class="tag">연구 기반</span></div>
+    </article>
+    <article class="card" data-cat="tool" data-search="comfyui comfyanonymous/comfyui 노드를 연결해 영상생성 파이프라인을 만드는 대표 오픈소스 인터페이스입니다. wan, ltx, hunyuan 등 거의 모든 오픈 모델을 comfyui에서 돌릴 수 있습니다. 워크플로를 저장·공유할 수 있어 같은 설정을 반복 제작하기 좋습니다. 로컬 ai 영상을 한다면 사실상 필수 도구입니다. 노드 워크플로 모든 모델 연동 확장 풍부">
+      <div class="num">11</div>
+      <h2>ComfyUI</h2>
+      <a class="repo" href="https://github.com/comfyanonymous/ComfyUI" target="_blank" rel="noopener">comfyanonymous/ComfyUI ↗</a>
+      <p>노드를 연결해 영상생성 파이프라인을 만드는 대표 오픈소스 인터페이스입니다. Wan, LTX, Hunyuan 등 거의 모든 오픈 모델을 ComfyUI에서 돌릴 수 있습니다. 워크플로를 저장·공유할 수 있어 같은 설정을 반복 제작하기 좋습니다. 로컬 AI 영상을 한다면 사실상 필수 도구입니다.</p>
+      <div class="meta"><span class="badge">GPL-3.0</span><span class="badge">모델에 따라 다름</span></div>
+      <div class="tags"><span class="tag">노드 워크플로</span><span class="tag">모든 모델 연동</span><span class="tag">확장 풍부</span></div>
+    </article>
+    <article class="card" data-cat="edit" data-search="moneyprinterturbo harry0703/moneyprinterturbo 주제만 넣으면 대본, 음성, 자막, 영상 소재를 조합해 쇼츠를 자동 제작해주는 도구입니다. 무료 스톡 영상을 활용하므로 그래픽카드 없이도 돌아갑니다. 얼굴 없는 정보성 쇼츠를 대량으로 만들 때 인기가 많습니다. mit 라이선스라 상업 이용도 가능합니다. 쇼츠 자동 제작 자막·tts 무료 소재">
+      <div class="num">12</div>
+      <h2>MoneyPrinterTurbo</h2>
+      <a class="repo" href="https://github.com/harry0703/MoneyPrinterTurbo" target="_blank" rel="noopener">harry0703/MoneyPrinterTurbo ↗</a>
+      <p>주제만 넣으면 대본, 음성, 자막, 영상 소재를 조합해 쇼츠를 자동 제작해주는 도구입니다. 무료 스톡 영상을 활용하므로 그래픽카드 없이도 돌아갑니다. 얼굴 없는 정보성 쇼츠를 대량으로 만들 때 인기가 많습니다. MIT 라이선스라 상업 이용도 가능합니다.</p>
+      <div class="meta"><span class="badge">MIT</span><span class="badge">GPU 불필요 (소재·API 활용)</span></div>
+      <div class="tags"><span class="tag">쇼츠 자동 제작</span><span class="tag">자막·TTS</span><span class="tag">무료 소재</span></div>
+    </article>
+    <article class="card" data-cat="edit" data-search="openmontage openmontageinc/openmontage ai 코딩 에이전트(claude code, codex 등)가 기획·대본·소재 생성·편집·렌더링까지 맡는 오픈소스 영상 제작 시스템입니다. 자연어로 원하는 영상을 설명하면 에이전트가 단계별로 만들고 승인 지점에서 멈춰 확인받습니다. 기본 구성은 유료 api 키 없이 시작할 수 있습니다. 서비스로 제공할 때는 agpl 조건을 확인하세요. ai 에이전트 편집 자동 제작 파이프라인 자막·내레이션">
+      <div class="num">13</div>
+      <h2>OpenMontage</h2>
+      <a class="repo" href="https://github.com/OpenMontageInc/OpenMontage" target="_blank" rel="noopener">OpenMontageInc/OpenMontage ↗</a>
+      <p>AI 코딩 에이전트(Claude Code, Codex 등)가 기획·대본·소재 생성·편집·렌더링까지 맡는 오픈소스 영상 제작 시스템입니다. 자연어로 원하는 영상을 설명하면 에이전트가 단계별로 만들고 승인 지점에서 멈춰 확인받습니다. 기본 구성은 유료 API 키 없이 시작할 수 있습니다. 서비스로 제공할 때는 AGPL 조건을 확인하세요.</p>
+      <div class="meta"><span class="badge">AGPL-3.0</span><span class="badge">GPU 불필요 (제공자 API에 따라 비용)</span></div>
+      <div class="tags"><span class="tag">AI 에이전트 편집</span><span class="tag">자동 제작 파이프라인</span><span class="tag">자막·내레이션</span></div>
+    </article>
+    <article class="card" data-cat="edit" data-search="pixelle-video aidc-ai/pixelle-video 주제 하나를 입력하면 대본 작성, 이미지·영상 생성, 음성 합성, 배경음악, 자막까지 자동으로 붙여 쇼츠를 완성하는 엔진입니다. comfyui 워크플로 기반이라 로컬 모델로 완전 무료 운용도 가능합니다. windows 올인원 패키지가 있어 설치가 쉽습니다. apache-2.0이라 상업 이용이 자유롭습니다. 주제→쇼츠 자동 tts·bgm 템플릿">
+      <div class="num">14</div>
+      <h2>Pixelle-Video</h2>
+      <a class="repo" href="https://github.com/AIDC-AI/Pixelle-Video" target="_blank" rel="noopener">AIDC-AI/Pixelle-Video ↗</a>
+      <p>주제 하나를 입력하면 대본 작성, 이미지·영상 생성, 음성 합성, 배경음악, 자막까지 자동으로 붙여 쇼츠를 완성하는 엔진입니다. ComfyUI 워크플로 기반이라 로컬 모델로 완전 무료 운용도 가능합니다. Windows 올인원 패키지가 있어 설치가 쉽습니다. Apache-2.0이라 상업 이용이 자유롭습니다.</p>
+      <div class="meta"><span class="badge">Apache-2.0</span><span class="badge">로컬 ComfyUI 시 VRAM 6GB+ / API 가능</span></div>
+      <div class="tags"><span class="tag">주제→쇼츠 자동</span><span class="tag">TTS·BGM</span><span class="tag">템플릿</span></div>
+    </article>
+    <article class="card" data-cat="edit" data-search="toonflow hbai-ltd/toonflow-app 소설·대본을 ai 숏드라마와 모션코믹으로 만드는 오픈소스 제작 플랫폼입니다. 대본, 스토리보드, 캐릭터·장면 소재, 영상 컷을 하나의 무한 캔버스에서 연결해 관리합니다. windows·macos·android 클라이언트와 docker 배포를 지원합니다. 연결하는 모델 api에 따라 비용이 들 수 있습니다. ai 숏드라마 웹툰·모션코믹 무한 캔버스">
+      <div class="num">15</div>
+      <h2>Toonflow</h2>
+      <a class="repo" href="https://github.com/HBAI-Ltd/Toonflow-app" target="_blank" rel="noopener">HBAI-Ltd/Toonflow-app ↗</a>
+      <p>소설·대본을 AI 숏드라마와 모션코믹으로 만드는 오픈소스 제작 플랫폼입니다. 대본, 스토리보드, 캐릭터·장면 소재, 영상 컷을 하나의 무한 캔버스에서 연결해 관리합니다. Windows·macOS·Android 클라이언트와 Docker 배포를 지원합니다. 연결하는 모델 API에 따라 비용이 들 수 있습니다.</p>
+      <div class="meta"><span class="badge">MIT (최신 버전)</span><span class="badge">GPU 불필요 (모델 API 비용 가능)</span></div>
+      <div class="tags"><span class="tag">AI 숏드라마</span><span class="tag">웹툰·모션코믹</span><span class="tag">무한 캔버스</span></div>
+    </article>
+    <article class="card" data-cat="tool" data-search="wangp deepbeepmeep/wangp &#x27;gpu 빈곤층을 위한&#x27; 영상생성 앱으로, wan·ltx·hunyuan·longcat 등 최신 오픈 모델들을 4gb 그래픽카드에서도 돌릴 수 있게 최적화했습니다. 모델마다 따로 설치할 필요 없이 한 앱에서 골라 쓸 수 있습니다. 개인 pc에서 로컬로 쓰는 것은 무료입니다. 사양이 낮거나 설치가 귀찮다면 최고의 선택지입니다. 저사양 최적화 다수 모델 통합 원클릭 실행">
+      <div class="num">16</div>
+      <h2>WanGP</h2>
+      <a class="repo" href="https://github.com/deepbeepmeep/WanGP" target="_blank" rel="noopener">deepbeepmeep/WanGP ↗</a>
+      <p>&#x27;GPU 빈곤층을 위한&#x27; 영상생성 앱으로, Wan·LTX·Hunyuan·LongCat 등 최신 오픈 모델들을 4GB 그래픽카드에서도 돌릴 수 있게 최적화했습니다. 모델마다 따로 설치할 필요 없이 한 앱에서 골라 쓸 수 있습니다. 개인 PC에서 로컬로 쓰는 것은 무료입니다. 사양이 낮거나 설치가 귀찮다면 최고의 선택지입니다.</p>
+      <div class="meta"><span class="badge">자체 라이선스 (로컬 무료 사용)</span><span class="badge">VRAM 4GB부터 가능</span></div>
+      <div class="tags"><span class="tag">저사양 최적화</span><span class="tag">다수 모델 통합</span><span class="tag">원클릭 실행</span></div>
+    </article>
+    <article class="card" data-cat="model" data-search="longcat-video meituan-longcat/longcat-video 메이투안의 13.6b 영상생성 모델로, 짧은 클립을 이어붙여 분 단위 긴 영상을 만드는 데 강합니다. 텍스트→영상, 이미지→영상, 영상 이어가기를 하나의 모델로 지원합니다. mit 라이선스라 상업 이용이 자유롭습니다. 모델이 커서 고사양 그래픽카드가 필요합니다. 긴 영상 영상 이어붙이기 720p 30fps">
+      <div class="num">17</div>
+      <h2>LongCat-Video</h2>
+      <a class="repo" href="https://github.com/meituan-longcat/LongCat-Video" target="_blank" rel="noopener">meituan-longcat/LongCat-Video ↗</a>
+      <p>메이투안의 13.6B 영상생성 모델로, 짧은 클립을 이어붙여 분 단위 긴 영상을 만드는 데 강합니다. 텍스트→영상, 이미지→영상, 영상 이어가기를 하나의 모델로 지원합니다. MIT 라이선스라 상업 이용이 자유롭습니다. 모델이 커서 고사양 그래픽카드가 필요합니다.</p>
+      <div class="meta"><span class="badge">MIT</span><span class="badge">VRAM 고사양 (13.6B)</span></div>
+      <div class="tags"><span class="tag">긴 영상</span><span class="tag">영상 이어붙이기</span><span class="tag">720p 30fps</span></div>
+    </article>
+    <article class="card" data-cat="model" data-search="step-video-t2v stepfun-ai/step-video-t2v stepfun의 30b 대형 텍스트→영상 모델로, 최대 204프레임의 긴 클립을 생성합니다. 공개 당시 오픈 모델 중 최고 수준 품질로 평가받았습니다. mit 라이선스라 상업 이용이 자유롭습니다. 다만 vram 약 80gb가 필요해 서버급 gpu나 클라우드가 사실상 필수입니다. 30b 대형 204프레임 고품질">
+      <div class="num">18</div>
+      <h2>Step-Video-T2V</h2>
+      <a class="repo" href="https://github.com/stepfun-ai/Step-Video-T2V" target="_blank" rel="noopener">stepfun-ai/Step-Video-T2V ↗</a>
+      <p>StepFun의 30B 대형 텍스트→영상 모델로, 최대 204프레임의 긴 클립을 생성합니다. 공개 당시 오픈 모델 중 최고 수준 품질로 평가받았습니다. MIT 라이선스라 상업 이용이 자유롭습니다. 다만 VRAM 약 80GB가 필요해 서버급 GPU나 클라우드가 사실상 필수입니다.</p>
+      <div class="meta"><span class="badge">MIT</span><span class="badge">VRAM 약 80GB (서버급)</span></div>
+      <div class="tags"><span class="tag">30B 대형</span><span class="tag">204프레임</span><span class="tag">고품질</span></div>
+    </article>
+    <article class="card" data-cat="model" data-search="kandinsky video 5.0 kandinskylab/kandinsky-5 kandinsky lab의 이미지·영상 생성 모델 패밀리로, 가벼운 video lite 2b와 고품질 video pro 19b가 있습니다. 최대 10초 영상을 텍스트나 이미지에서 생성합니다. 작은 lite 모델은 사양 부담이 적어 테스트하기 좋습니다. 상업 이용 전에는 저장소 라이선스를 확인하세요. lite·pro 라인업 10초 영상 이미지+영상">
+      <div class="num">19</div>
+      <h2>Kandinsky Video 5.0</h2>
+      <a class="repo" href="https://github.com/kandinskylab/kandinsky-5" target="_blank" rel="noopener">kandinskylab/kandinsky-5 ↗</a>
+      <p>Kandinsky Lab의 이미지·영상 생성 모델 패밀리로, 가벼운 Video Lite 2B와 고품질 Video Pro 19B가 있습니다. 최대 10초 영상을 텍스트나 이미지에서 생성합니다. 작은 Lite 모델은 사양 부담이 적어 테스트하기 좋습니다. 상업 이용 전에는 저장소 라이선스를 확인하세요.</p>
+      <div class="meta"><span class="badge">저장소 라이선스 확인 필요</span><span class="badge">Lite 2B는 저사양 가능 / Pro 19B 고사양</span></div>
+      <div class="tags"><span class="tag">Lite·Pro 라인업</span><span class="tag">10초 영상</span><span class="tag">이미지+영상</span></div>
+    </article>
+    <article class="card" data-cat="model" data-search="helios pku-yuangroup/helios 베이징대 연구팀의 14b 실시간 긴 영상 생성 모델로, h100 한 장에서 초당 약 19.5프레임 생성을 달성했습니다. 텍스트→영상, 이미지→영상, 영상→영상을 하나의 모델로 지원합니다. apache-2.0이라 상업 이용이 자유롭습니다. 소비자용 pc 설치 튜토리얼도 공개돼 있습니다. 실시간 생성 분 단위 긴 영상 14b">
+      <div class="num">20</div>
+      <h2>Helios</h2>
+      <a class="repo" href="https://github.com/PKU-YuanGroup/Helios" target="_blank" rel="noopener">PKU-YuanGroup/Helios ↗</a>
+      <p>베이징대 연구팀의 14B 실시간 긴 영상 생성 모델로, H100 한 장에서 초당 약 19.5프레임 생성을 달성했습니다. 텍스트→영상, 이미지→영상, 영상→영상을 하나의 모델로 지원합니다. Apache-2.0이라 상업 이용이 자유롭습니다. 소비자용 PC 설치 튜토리얼도 공개돼 있습니다.</p>
+      <div class="meta"><span class="badge">Apache-2.0</span><span class="badge">H100 권장 (소비자 PC 튜토리얼 있음)</span></div>
+      <div class="tags"><span class="tag">실시간 생성</span><span class="tag">분 단위 긴 영상</span><span class="tag">14B</span></div>
+    </article>
+</main>
+<div class="empty" id="empty">검색 결과가 없습니다.</div>
+<footer>
+<p>⚠️ 라이선스와 필요 사양은 2026년 12월 기준 공개 정보로 정리했습니다. 상업적으로 사용하기 전에는 각 저장소의 라이선스 원문을 반드시 확인하세요. 특히 HunyuanVideo-1.5는 한국 사용이 라이선스에서 제외돼 있습니다.</p>
+</footer>
+<script>
+const q=document.getElementById('q'),cards=[...document.querySelectorAll('.card')],empty=document.getElementById('empty');
+let filter='all';
+function apply(){
+  const kw=q.value.trim().toLowerCase();let shown=0;
+  cards.forEach(c=>{
+    const ok=(filter==='all'||c.dataset.cat===filter)&&(!kw||c.dataset.search.includes(kw));
+    c.style.display=ok?'':'none';if(ok)shown++;
+  });
+  empty.style.display=shown?'none':'block';
+}
+q.addEventListener('input',apply);
+document.querySelectorAll('.fbtn').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.fbtn').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');filter=b.dataset.f;apply();
+}));
+</script>
+</body>
+</html>
