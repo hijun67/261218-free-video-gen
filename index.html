@@ -3,230 +3,300 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>무료 AI 영상생성 GitHub 소스 20선</title>
-<meta name="description" content="무료로 쓸 수 있는 오픈소스 AI 영상생성 모델·도구·자동 제작 프로젝트 20개 모음. 라이선스와 필요 VRAM 포함.">
+<title>🎬 무료 AI 영상생성 GitHub 소스 TOP 100</title>
+<meta name="description" content="무료로 쓸 수 있는 오픈소스 AI 영상생성 GitHub 저장소 TOP 100. 카테고리·라이선스·VRAM 사양·해시태그 필터와 3일 주기 자동 업데이트.">
 <style>
+:root{
+  --bg:#0d1117; --bg2:#161b22; --bg3:#21262d; --line:#30363d; --line2:#21262d;
+  --fg:#e6edf3; --muted:#8b949e; --text:#c9d1d9; --blue:#58a6ff; --orange:#f0883e;
+  --green:#3fb950; --amber:#d29922; --red:#f85149; --purple:#bc8cff;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#0d1117;color:#e6edf3;font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif;line-height:1.6}
-header{padding:56px 20px 28px;text-align:center;background:linear-gradient(180deg,#161b22,#0d1117)}
-header h1{font-size:clamp(26px,5vw,42px);margin-bottom:10px}
-header p{color:#8b949e;max-width:680px;margin:0 auto}
-.controls{position:sticky;top:0;background:rgba(13,17,23,.92);backdrop-filter:blur(8px);padding:14px 20px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;z-index:10;border-bottom:1px solid #21262d}
-.controls input{background:#161b22;border:1px solid #30363d;color:#e6edf3;border-radius:999px;padding:10px 18px;min-width:min(320px,80vw);font-size:15px;outline:none}
-.controls input:focus{border-color:#f0883e}
-.fbtn{background:#161b22;border:1px solid #30363d;color:#e6edf3;border-radius:999px;padding:10px 18px;cursor:pointer;font-size:14px}
-.fbtn.active{background:#f0883e;border-color:#f0883e;color:#0d1117;font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;max-width:1240px;margin:0 auto;padding:28px 20px 10px}
-.card{background:#161b22;border:1px solid #21262d;border-radius:16px;padding:22px;position:relative;transition:border-color .15s,transform .15s}
-.card:hover{border-color:#f0883e;transform:translateY(-2px)}
-.num{color:#f0883e;font-weight:800;font-size:13px;letter-spacing:2px}
-.card h2{font-size:21px;margin:4px 0 2px}
-.repo{color:#58a6ff;text-decoration:none;font-size:14px;word-break:break-all}
+html,body{max-width:100%;overflow-x:hidden}
+body{background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Noto Sans KR",sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+a{color:var(--blue)}
+header{padding:48px 18px 24px;text-align:center;background:linear-gradient(180deg,#161b22,#0d1117)}
+header h1{font-size:clamp(23px,5.2vw,40px);line-height:1.25;margin-bottom:10px;letter-spacing:-.5px}
+header p.sub{color:var(--muted);max-width:720px;margin:0 auto;font-size:14.5px}
+.headMeta{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#1c2430;border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:12.5px;color:var(--text)}
+.pill b{color:var(--fg)}
+.pill.auto{border-color:#9e6a03;background:#2a2006;color:#f0c040;font-weight:700}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block}
+.controls{position:sticky;top:0;z-index:20;background:rgba(13,17,23,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line2);padding:12px 14px 10px}
+.cwrap{max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:9px}
+.searchRow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.searchRow input{flex:1 1 260px;min-width:0;background:var(--bg2);border:1px solid var(--line);color:var(--fg);border-radius:999px;padding:10px 18px;font-size:15px;outline:none}
+.searchRow input:focus{border-color:var(--orange)}
+.searchRow input::placeholder{color:#6e7681}
+.countBtns{display:flex;gap:6px;flex-shrink:0}
+.cbtn{background:var(--bg2);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:8px 12px;font-size:13px;cursor:pointer;white-space:nowrap}
+.cbtn.active{background:var(--green);border-color:var(--green);color:#04260f;font-weight:800}
+.chipRow{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.fbtn{background:var(--bg2);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:7px 13px;cursor:pointer;font-size:13px;white-space:nowrap}
+.fbtn b{font-weight:700;opacity:.85;margin-left:3px}
+.fbtn:hover{border-color:#6e7681}
+.fbtn.active{background:var(--orange);border-color:var(--orange);color:#0d1117;font-weight:800}
+.tagbar{border-top:1px dashed var(--line2);padding-top:8px}
+.tagbar .lab{font-size:12px;color:var(--muted);margin-right:2px;white-space:nowrap}
+.tbtn{background:rgba(88,166,255,.08);border:1px solid #1f6feb66;color:#79c0ff;border-radius:999px;padding:5px 11px;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.tbtn .n{opacity:.6;margin-left:3px;font-size:11px}
+.tbtn.active{background:var(--blue);border-color:var(--blue);color:#04101f;font-weight:800}
+.tbtn.active .n{opacity:.75}
+.resetBtn{background:#2d1618;border:1px solid #f8514966;color:#ff9b95;border-radius:999px;padding:5px 12px;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.resetBtn:hover{background:#3d1d20}
+.resetBtn[hidden]{display:none}
+.statusRow{font-size:12.5px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.statusRow b{color:var(--fg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;max-width:1240px;margin:0 auto;padding:22px 16px 8px}
+.card{background:var(--bg2);border:1px solid var(--line2);border-radius:16px;padding:18px 18px 16px;position:relative;transition:border-color .15s,transform .15s;min-width:0;display:flex;flex-direction:column}
+.card:hover{border-color:var(--orange);transform:translateY(-2px)}
+.cardTop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.rank{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:26px;padding:0 7px;border-radius:8px;background:linear-gradient(180deg,#f0883e,#c96a22);color:#0d1117;font-weight:900;font-size:13px;letter-spacing:.5px;font-variant-numeric:tabular-nums}
+.rank.top{background:linear-gradient(180deg,#f7c948,#d29922)}
+.rank.top1{background:linear-gradient(180deg,#ffd866,#f0883e)}
+.catBadge{font-size:11.5px;padding:3px 9px;border-radius:999px;background:rgba(188,140,255,.12);border:1px solid #bc8cff44;color:#d2a8ff;white-space:nowrap}
+.stars{margin-left:auto;font-size:13px;color:#f0c040;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stars .delta{color:var(--green);font-size:11px;font-weight:700;margin-left:4px}
+.card h2{font-size:19px;line-height:1.3;margin:0 0 3px;word-break:break-word}
+.repo{display:inline-block;color:var(--blue);text-decoration:none;font-size:13px;word-break:break-all;align-self:flex-start}
 .repo:hover{text-decoration:underline}
-.card p{color:#c9d1d9;font-size:14.5px;margin:12px 0}
-.meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.badge{background:#21262d;border:1px solid #30363d;border-radius:8px;padding:3px 10px;font-size:12.5px;color:#8b949e}
-.badge.warn{background:#3d2e00;border-color:#9e6a03;color:#f0c040;font-weight:700}
-.tag{display:inline-block;background:rgba(240,136,62,.12);color:#f0883e;border-radius:999px;padding:2px 10px;font-size:12px;margin:0 4px 4px 0}
-.empty{display:none;text-align:center;color:#8b949e;padding:60px 20px}
-footer{text-align:center;color:#8b949e;font-size:13px;padding:36px 20px 48px;max-width:760px;margin:0 auto}
-@media(max-width:480px){.grid{grid-template-columns:1fr}}
+.card .summary{color:var(--text);font-size:13.8px;margin:10px 0 12px;word-break:keep-all;overflow-wrap:anywhere;flex:1}
+.labels{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.badge{display:inline-flex;align-items:center;gap:4px;background:var(--bg3);border:1px solid var(--line);border-radius:8px;padding:3px 9px;font-size:12px;color:var(--text);max-width:100%;word-break:break-word}
+.badge .ico{font-size:11px;opacity:.9}
+.badge.lic{border-color:#3fb95055;color:#7ee787;background:rgba(63,185,80,.08)}
+.badge.spec{border-color:#58a6ff55;color:#a5d6ff;background:rgba(88,166,255,.08)}
+.badge.comm-ok{border-color:#3fb95055;color:#7ee787;background:rgba(63,185,80,.08)}
+.badge.comm-cond{border-color:#d2992255;color:#e3b341;background:rgba(210,153,34,.08)}
+.badge.comm-warn{border-color:#f8514955;color:#ff9b95;background:rgba(248,81,73,.08)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tagBtn{background:rgba(240,136,62,.10);border:1px solid #f0883e44;color:#f6a865;border-radius:999px;padding:2px 10px;font-size:12px;cursor:pointer;line-height:1.7}
+.tagBtn:hover{background:rgba(240,136,62,.22)}
+.tagBtn.active{background:var(--orange);border-color:var(--orange);color:#0d1117;font-weight:800}
+.empty{display:none;text-align:center;color:var(--muted);padding:56px 20px;font-size:15px}
+.moreRow{max-width:1240px;margin:0 auto;padding:6px 16px 8px;text-align:center;color:var(--muted);font-size:12.5px}
+.rising{max-width:1240px;margin:6px auto 0;padding:0 16px}
+.rising[hidden]{display:none}
+.rising h3{font-size:16px;margin:18px 0 8px;color:#e3b341}
+.risingList{display:flex;flex-wrap:wrap;gap:8px}
+.risingItem{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-size:12.5px;color:var(--text);text-decoration:none;max-width:100%;overflow-wrap:anywhere}
+.risingItem b{color:var(--fg)}
+.risingItem span{color:#f0c040;margin-left:6px}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:30px 18px 46px;max-width:780px;margin:0 auto;line-height:1.75}
+footer a{color:var(--blue);text-decoration:none}
+footer a:hover{text-decoration:underline}
+@media(max-width:560px){
+  header{padding:34px 14px 18px}
+  .controls{padding:9px 10px 8px}
+  .grid{grid-template-columns:1fr;padding:16px 12px 6px;gap:12px}
+  .card{padding:15px 14px 13px}
+  .card h2{font-size:18px}
+  .searchRow input{flex-basis:100%}
+  .countBtns{width:100%;justify-content:flex-end}
+  .fbtn{padding:6px 11px;font-size:12.5px}
+  .statusRow{font-size:12px}
+  .tagbar{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px;scrollbar-width:none}
+  .tagbar::-webkit-scrollbar{display:none}
+  .tagbar .lab{position:sticky;left:0;z-index:1;background:rgba(13,17,23,.96);padding-right:6px}
+}
+@media(max-width:390px){
+  .cardTop{gap:6px}
+  .stars{font-size:12.5px}
+  .badge{font-size:11.5px}
+  .tbtn{font-size:12px;padding:4px 9px}
+}
 </style>
 </head>
 <body>
 <header>
-<h1>🎬 무료 AI 영상생성 GitHub 소스 20선</h1>
-<p>돈 내지 않고 내 컴퓨터에서 돌릴 수 있는 오픈소스 영상생성 모델, 실행 도구, 쇼츠 자동 제작 프로젝트를 모았습니다. 라이선스와 필요 그래픽카드 메모리(VRAM)를 함께 확인하세요.</p>
+  <h1>🎬 무료 AI 영상생성 GitHub 소스 TOP 100</h1>
+  <p class="sub">공개 오픈소스 AI 영상생성 모델, 실행 도구, 자동 제작·편집, 립싱크·모션·캐릭터, 화질·보간 프로젝트 100선입니다. 모든 스타 수·라이선스·최근 푸시일은 GitHub API 실측값입니다.</p>
+  <div class="headMeta">
+    <span class="pill"><span class="dot"></span>마지막 업데이트 <b id="updatedAt">불러오는 중…</b></span>
+    <span class="pill auto">🔄 3일 주기 자동 업데이트</span>
+    <span class="pill">⭐ GitHub 실측 스타 순위 <b>1–100</b></span>
+  </div>
 </header>
+
 <div class="controls">
-<input id="q" type="search" placeholder="검색: 이름, 특징, 라이선스…">
-<button class="fbtn active" data-f="all">전체 20</button>
-<button class="fbtn" data-f="model">영상생성 모델</button>
-<button class="fbtn" data-f="tool">실행 도구</button>
-<button class="fbtn" data-f="edit">자동 제작·편집</button>
+  <div class="cwrap">
+    <div class="searchRow">
+      <input id="q" type="search" placeholder="🔍 검색: 이름, 저장소, 설명, 라이선스, 해시태그…" aria-label="검색">
+      <div class="countBtns" role="group" aria-label="표시 개수">
+        <button class="cbtn" data-limit="20">20개</button>
+        <button class="cbtn" data-limit="50">50개</button>
+        <button class="cbtn" data-limit="100">100개</button>
+      </div>
+    </div>
+    <div class="chipRow" id="catRow" role="group" aria-label="카테고리"></div>
+    <div class="chipRow tagbar" id="tagRow" aria-label="인기 해시태그"></div>
+    <div class="statusRow">
+      <span id="status">표시 <b>0</b> / 100</span>
+      <button class="resetBtn" id="resetBtn" hidden>✕ 선택한 필터 초기화</button>
+    </div>
+  </div>
 </div>
-<main class="grid" id="grid">
-    <article class="card" data-cat="model" data-search="wan 2.2 wan-video/wan2.2 알리바바가 공개한 오픈 영상생성 모델로, 현재 로컬 영상생성의 사실상 표준으로 꼽힙니다. moe 구조의 a14b 모델과 가벼운 5b 모델이 있어 그래픽카드 사양에 맞춰 고를 수 있습니다. 텍스트→영상, 이미지→영상 모두 지원하고 움직임과 인물 표현이 자연스러운 편입니다. apache-2.0이라 상업적 사용도 자유롭습니다. 텍스트→영상 이미지→영상 720p">
-      <div class="num">01</div>
-      <h2>Wan 2.2</h2>
-      <a class="repo" href="https://github.com/Wan-Video/Wan2.2" target="_blank" rel="noopener">Wan-Video/Wan2.2 ↗</a>
-      <p>알리바바가 공개한 오픈 영상생성 모델로, 현재 로컬 영상생성의 사실상 표준으로 꼽힙니다. MoE 구조의 A14B 모델과 가벼운 5B 모델이 있어 그래픽카드 사양에 맞춰 고를 수 있습니다. 텍스트→영상, 이미지→영상 모두 지원하고 움직임과 인물 표현이 자연스러운 편입니다. Apache-2.0이라 상업적 사용도 자유롭습니다.</p>
-      <div class="meta"><span class="badge">Apache-2.0</span><span class="badge">VRAM 8GB+ (5B) / 24GB+ (A14B)</span></div>
-      <div class="tags"><span class="tag">텍스트→영상</span><span class="tag">이미지→영상</span><span class="tag">720p</span></div>
-    </article>
-    <article class="card" data-cat="model" data-search="ltx-2.5 / ltx-video lightricks/ltx-2 lightricks의 ltx 계열 최신 모델로, 영상과 소리(효과음·대사)를 한 번에 생성하는 것이 강점입니다. 증류(distilled) 모델은 적은 스텝으로 빠르게 뽑혀 쇼츠 제작에 유리합니다. 양자화 가중치를 쓰면 16~24gb 그래픽카드에서도 돌릴 수 있습니다. 연매출 1,000만 달러 미만이면 무료로 상업 이용이 가능합니다. 영상+오디오 동시 빠른 생성 comfyui">
-      <div class="num">02</div>
-      <h2>LTX-2.5 / LTX-Video</h2>
-      <a class="repo" href="https://github.com/Lightricks/LTX-2" target="_blank" rel="noopener">Lightricks/LTX-2 ↗</a>
-      <p>Lightricks의 LTX 계열 최신 모델로, 영상과 소리(효과음·대사)를 한 번에 생성하는 것이 강점입니다. 증류(distilled) 모델은 적은 스텝으로 빠르게 뽑혀 쇼츠 제작에 유리합니다. 양자화 가중치를 쓰면 16~24GB 그래픽카드에서도 돌릴 수 있습니다. 연매출 1,000만 달러 미만이면 무료로 상업 이용이 가능합니다.</p>
-      <div class="meta"><span class="badge">LTX Community (연매출 $10M 미만 무료 상업)</span><span class="badge">VRAM 16~24GB (양자화)</span></div>
-      <div class="tags"><span class="tag">영상+오디오 동시</span><span class="tag">빠른 생성</span><span class="tag">ComfyUI</span></div>
-    </article>
-    <article class="card" data-cat="model" data-search="cogvideox zai-org/cogvideo 중국 zhipu ai(z.ai)의 영상생성 모델로, 2b와 5b 두 가지 크기가 있습니다. 가벼워서 낮은 사양 그래픽카드에서도 시작하기 좋습니다. 6~10초 클립 생성에 강하고 diffusers·comfyui 연동이 잘 돼 있습니다. 입문용으로 부담 없이 테스트하기 좋은 모델입니다. 가벼움 텍스트→영상 이미지→영상">
-      <div class="num">03</div>
-      <h2>CogVideoX</h2>
-      <a class="repo" href="https://github.com/zai-org/CogVideo" target="_blank" rel="noopener">zai-org/CogVideo ↗</a>
-      <p>중국 Zhipu AI(Z.ai)의 영상생성 모델로, 2B와 5B 두 가지 크기가 있습니다. 가벼워서 낮은 사양 그래픽카드에서도 시작하기 좋습니다. 6~10초 클립 생성에 강하고 Diffusers·ComfyUI 연동이 잘 돼 있습니다. 입문용으로 부담 없이 테스트하기 좋은 모델입니다.</p>
-      <div class="meta"><span class="badge">Apache-2.0 (2B) / 자체 라이선스 (5B)</span><span class="badge">VRAM 4GB+ (2B) / 10GB+ (5B)</span></div>
-      <div class="tags"><span class="tag">가벼움</span><span class="tag">텍스트→영상</span><span class="tag">이미지→영상</span></div>
-    </article>
-    <article class="card" data-cat="model" data-search="hunyuanvideo-1.5 tencent-hunyuan/hunyuanvideo-1.5 텐센트의 8.3b 영상생성 모델로, 소비자용 그래픽카드에서도 돌아가도록 가볍게 설계됐습니다. 텍스트→영상과 이미지→영상을 지원하고 1080p 초해상도 모델도 함께 제공됩니다. ⚠️ 주의: 라이선스가 한국·eu·영국을 제외하므로 한국에서 상업적으로 쓰면 안 됩니다. 기술 참고·해외 사용 목적이 아니면 다른 모델을 권장합니다. 8.3b 480p/720p 1080p 업스케일">
-      <div class="num">04</div>
-      <h2>HunyuanVideo-1.5</h2>
-      <a class="repo" href="https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5" target="_blank" rel="noopener">Tencent-Hunyuan/HunyuanVideo-1.5 ↗</a>
-      <p>텐센트의 8.3B 영상생성 모델로, 소비자용 그래픽카드에서도 돌아가도록 가볍게 설계됐습니다. 텍스트→영상과 이미지→영상을 지원하고 1080p 초해상도 모델도 함께 제공됩니다. ⚠️ 주의: 라이선스가 한국·EU·영국을 제외하므로 한국에서 상업적으로 쓰면 안 됩니다. 기술 참고·해외 사용 목적이 아니면 다른 모델을 권장합니다.</p>
-      <div class="meta"><span class="badge warn">Tencent Hunyuan Community ⚠️ 한국 제외</span><span class="badge">VRAM 14GB+ (오프로드)</span></div>
-      <div class="tags"><span class="tag">8.3B</span><span class="tag">480p/720p</span><span class="tag">1080p 업스케일</span></div>
-    </article>
-    <article class="card" data-cat="model" data-search="open-sora hpcaitech/open-sora openai sora를 오픈소스로 재현하려는 대표 프로젝트로, 추론뿐 아니라 학습 코드와 데이터 처리 파이프라인까지 공개돼 있습니다. 모델을 직접 학습·파인튜닝해보고 싶은 연구자에게 적합합니다. 다만 요구 사양이 높아 일반 pc에서 바로 쓰기는 어렵습니다. 영상생성 원리를 공부하는 용도로 가치가 큽니다. 오픈소스 sora 학습 코드 공개 연구용">
-      <div class="num">05</div>
-      <h2>Open-Sora</h2>
-      <a class="repo" href="https://github.com/hpcaitech/Open-Sora" target="_blank" rel="noopener">hpcaitech/Open-Sora ↗</a>
-      <p>OpenAI Sora를 오픈소스로 재현하려는 대표 프로젝트로, 추론뿐 아니라 학습 코드와 데이터 처리 파이프라인까지 공개돼 있습니다. 모델을 직접 학습·파인튜닝해보고 싶은 연구자에게 적합합니다. 다만 요구 사양이 높아 일반 PC에서 바로 쓰기는 어렵습니다. 영상생성 원리를 공부하는 용도로 가치가 큽니다.</p>
-      <div class="meta"><span class="badge">Apache-2.0</span><span class="badge">VRAM 고사양 (학습·추론 모두 무거움)</span></div>
-      <div class="tags"><span class="tag">오픈소스 Sora</span><span class="tag">학습 코드 공개</span><span class="tag">연구용</span></div>
-    </article>
-    <article class="card" data-cat="model" data-search="magi-1 magi1 sandai/sand-ai sand ai 자동회귀 autoregressive 청크 24프레임 긴 영상 스트리밍 장면 전환 이미지→영상 sand ai가 공개한 자동회귀(autoregressive) 방식 영상생성 모델로, 24프레임 단위 청크를 차례로 이어 붙여 분 단위 긴 영상을 만듭니다. 이미지→영상과 텍스트→영상을 모두 지원하고 청크마다 프롬프트를 줘 장면 전환을 자연스럽게 만들 수 있습니다. 24b 원본과 함께 증류(distill)·fp8 양자화한 4.5b 모델이 공개돼 rtx 4090 한 장에서도 돌릴 수 있습니다. apache-2.0이라 상업 이용이 자유롭습니다. 자동회귀 청크 생성 긴 영상">
-      <div class="num">06</div>
-      <h2>MAGI-1</h2>
-      <a class="repo" href="https://github.com/SandAI-org/MAGI-1" target="_blank" rel="noopener">SandAI-org/MAGI-1 ↗</a>
-      <p>Sand AI가 공개한 자동회귀(autoregressive) 방식 영상생성 모델로, 24프레임 단위 청크를 차례로 이어 붙여 분 단위 긴 영상을 만듭니다. 이미지→영상과 텍스트→영상을 모두 지원하고 청크마다 프롬프트를 줘 장면 전환을 자연스럽게 만들 수 있습니다. 24B 원본과 함께 증류(distill)·fp8 양자화한 4.5B 모델이 공개돼 RTX 4090 한 장에서도 돌릴 수 있습니다. Apache-2.0이라 상업 이용이 자유롭습니다.</p>
-      <div class="meta"><span class="badge">Apache-2.0</span><span class="badge">VRAM 24GB+ (4.5B) / 12GB+ (4.5B distill+fp8)</span></div>
-      <div class="tags"><span class="tag">자동회귀 청크 생성</span><span class="tag">긴 영상</span><span class="tag">이미지→영상</span></div>
-    </article>
-    <article class="card" data-cat="tool" data-search="framepack lllyasviel/framepack controlnet 개발자 lllyasviel이 만든 저사양 영상생성 도구로, 6gb 그래픽카드에서도 긴 영상을 만들 수 있습니다. 이미지 한 장을 넣으면 그 장면이 이어지는 영상을 생성합니다. 노트북 gpu로도 ai 영상을 시작할 수 있게 해준 프로젝트로 유명합니다. 사양이 낮은 pc라면 가장 먼저 추천합니다. 저사양 긴 영상 이미지→영상">
-      <div class="num">07</div>
-      <h2>FramePack</h2>
-      <a class="repo" href="https://github.com/lllyasviel/FramePack" target="_blank" rel="noopener">lllyasviel/FramePack ↗</a>
-      <p>ControlNet 개발자 lllyasviel이 만든 저사양 영상생성 도구로, 6GB 그래픽카드에서도 긴 영상을 만들 수 있습니다. 이미지 한 장을 넣으면 그 장면이 이어지는 영상을 생성합니다. 노트북 GPU로도 AI 영상을 시작할 수 있게 해준 프로젝트로 유명합니다. 사양이 낮은 PC라면 가장 먼저 추천합니다.</p>
-      <div class="meta"><span class="badge">Apache-2.0</span><span class="badge">VRAM 6GB부터 가능</span></div>
-      <div class="tags"><span class="tag">저사양</span><span class="tag">긴 영상</span><span class="tag">이미지→영상</span></div>
-    </article>
-    <article class="card" data-cat="model" data-search="animatediff guoyww/animatediff stable diffusion 이미지에 움직임을 입혀주는 모션 모듈 방식의 고전적인 영상생성 도구입니다. 기존 sd 모델·lora를 그대로 활용할 수 있어 애니메이션·캐릭터 영상에 강합니다. comfyui 워크플로가 풍부해 자료가 많습니다. 최신 대형 모델보다 품질은 낮지만 가볍고 자유도가 높습니다. stable diffusion 연동 모션 모듈 lora">
-      <div class="num">08</div>
-      <h2>AnimateDiff</h2>
-      <a class="repo" href="https://github.com/guoyww/AnimateDiff" target="_blank" rel="noopener">guoyww/AnimateDiff ↗</a>
-      <p>Stable Diffusion 이미지에 움직임을 입혀주는 모션 모듈 방식의 고전적인 영상생성 도구입니다. 기존 SD 모델·LoRA를 그대로 활용할 수 있어 애니메이션·캐릭터 영상에 강합니다. ComfyUI 워크플로가 풍부해 자료가 많습니다. 최신 대형 모델보다 품질은 낮지만 가볍고 자유도가 높습니다.</p>
-      <div class="meta"><span class="badge">Apache-2.0</span><span class="badge">VRAM 8GB+</span></div>
-      <div class="tags"><span class="tag">Stable Diffusion 연동</span><span class="tag">모션 모듈</span><span class="tag">LoRA</span></div>
-    </article>
-    <article class="card" data-cat="model" data-search="stable video diffusion stability-ai/generative-models stability ai의 이미지→영상 모델로, 사진 한 장을 짧은 영상으로 움직이게 만듭니다. svd-xt는 25프레임까지 생성할 수 있습니다. 출시된 지 오래돼 도구 연동과 자료가 풍부합니다. 라이선스 조건(연매출 기준 등)은 사용 전에 확인하세요. 이미지→영상 svd-xt 25프레임">
-      <div class="num">09</div>
-      <h2>Stable Video Diffusion</h2>
-      <a class="repo" href="https://github.com/Stability-AI/generative-models" target="_blank" rel="noopener">Stability-AI/generative-models ↗</a>
-      <p>Stability AI의 이미지→영상 모델로, 사진 한 장을 짧은 영상으로 움직이게 만듭니다. SVD-XT는 25프레임까지 생성할 수 있습니다. 출시된 지 오래돼 도구 연동과 자료가 풍부합니다. 라이선스 조건(연매출 기준 등)은 사용 전에 확인하세요.</p>
-      <div class="meta"><span class="badge">Stability Community License</span><span class="badge">VRAM 12GB+</span></div>
-      <div class="tags"><span class="tag">이미지→영상</span><span class="tag">SVD-XT</span><span class="tag">25프레임</span></div>
-    </article>
-    <article class="card" data-cat="model" data-search="videocrafter videocrafter/videocrafter 텍스트→영상과 이미지→영상을 모두 지원하는 오픈 영상생성 모델 시리즈입니다. videocrafter2는 고품질 클립 생성을 목표로 개선된 버전입니다. 학술 연구 기반이라 코드 구조를 공부하기 좋습니다. 상업 이용 전에는 저장소의 라이선스를 꼭 확인하세요. 텍스트→영상 이미지→영상 연구 기반">
-      <div class="num">10</div>
-      <h2>VideoCrafter</h2>
-      <a class="repo" href="https://github.com/VideoCrafter/VideoCrafter" target="_blank" rel="noopener">VideoCrafter/VideoCrafter ↗</a>
-      <p>텍스트→영상과 이미지→영상을 모두 지원하는 오픈 영상생성 모델 시리즈입니다. VideoCrafter2는 고품질 클립 생성을 목표로 개선된 버전입니다. 학술 연구 기반이라 코드 구조를 공부하기 좋습니다. 상업 이용 전에는 저장소의 라이선스를 꼭 확인하세요.</p>
-      <div class="meta"><span class="badge">저장소 라이선스 확인 필요</span><span class="badge">VRAM 12GB+</span></div>
-      <div class="tags"><span class="tag">텍스트→영상</span><span class="tag">이미지→영상</span><span class="tag">연구 기반</span></div>
-    </article>
-    <article class="card" data-cat="tool" data-search="comfyui comfyanonymous/comfyui 노드를 연결해 영상생성 파이프라인을 만드는 대표 오픈소스 인터페이스입니다. wan, ltx, hunyuan 등 거의 모든 오픈 모델을 comfyui에서 돌릴 수 있습니다. 워크플로를 저장·공유할 수 있어 같은 설정을 반복 제작하기 좋습니다. 로컬 ai 영상을 한다면 사실상 필수 도구입니다. 노드 워크플로 모든 모델 연동 확장 풍부">
-      <div class="num">11</div>
-      <h2>ComfyUI</h2>
-      <a class="repo" href="https://github.com/comfyanonymous/ComfyUI" target="_blank" rel="noopener">comfyanonymous/ComfyUI ↗</a>
-      <p>노드를 연결해 영상생성 파이프라인을 만드는 대표 오픈소스 인터페이스입니다. Wan, LTX, Hunyuan 등 거의 모든 오픈 모델을 ComfyUI에서 돌릴 수 있습니다. 워크플로를 저장·공유할 수 있어 같은 설정을 반복 제작하기 좋습니다. 로컬 AI 영상을 한다면 사실상 필수 도구입니다.</p>
-      <div class="meta"><span class="badge">GPL-3.0</span><span class="badge">모델에 따라 다름</span></div>
-      <div class="tags"><span class="tag">노드 워크플로</span><span class="tag">모든 모델 연동</span><span class="tag">확장 풍부</span></div>
-    </article>
-    <article class="card" data-cat="edit" data-search="moneyprinterturbo harry0703/moneyprinterturbo 주제만 넣으면 대본, 음성, 자막, 영상 소재를 조합해 쇼츠를 자동 제작해주는 도구입니다. 무료 스톡 영상을 활용하므로 그래픽카드 없이도 돌아갑니다. 얼굴 없는 정보성 쇼츠를 대량으로 만들 때 인기가 많습니다. mit 라이선스라 상업 이용도 가능합니다. 쇼츠 자동 제작 자막·tts 무료 소재">
-      <div class="num">12</div>
-      <h2>MoneyPrinterTurbo</h2>
-      <a class="repo" href="https://github.com/harry0703/MoneyPrinterTurbo" target="_blank" rel="noopener">harry0703/MoneyPrinterTurbo ↗</a>
-      <p>주제만 넣으면 대본, 음성, 자막, 영상 소재를 조합해 쇼츠를 자동 제작해주는 도구입니다. 무료 스톡 영상을 활용하므로 그래픽카드 없이도 돌아갑니다. 얼굴 없는 정보성 쇼츠를 대량으로 만들 때 인기가 많습니다. MIT 라이선스라 상업 이용도 가능합니다.</p>
-      <div class="meta"><span class="badge">MIT</span><span class="badge">GPU 불필요 (소재·API 활용)</span></div>
-      <div class="tags"><span class="tag">쇼츠 자동 제작</span><span class="tag">자막·TTS</span><span class="tag">무료 소재</span></div>
-    </article>
-    <article class="card" data-cat="edit" data-search="openmontage openmontageinc/openmontage ai 코딩 에이전트(claude code, codex 등)가 기획·대본·소재 생성·편집·렌더링까지 맡는 오픈소스 영상 제작 시스템입니다. 자연어로 원하는 영상을 설명하면 에이전트가 단계별로 만들고 승인 지점에서 멈춰 확인받습니다. 기본 구성은 유료 api 키 없이 시작할 수 있습니다. 서비스로 제공할 때는 agpl 조건을 확인하세요. ai 에이전트 편집 자동 제작 파이프라인 자막·내레이션">
-      <div class="num">13</div>
-      <h2>OpenMontage</h2>
-      <a class="repo" href="https://github.com/OpenMontageInc/OpenMontage" target="_blank" rel="noopener">OpenMontageInc/OpenMontage ↗</a>
-      <p>AI 코딩 에이전트(Claude Code, Codex 등)가 기획·대본·소재 생성·편집·렌더링까지 맡는 오픈소스 영상 제작 시스템입니다. 자연어로 원하는 영상을 설명하면 에이전트가 단계별로 만들고 승인 지점에서 멈춰 확인받습니다. 기본 구성은 유료 API 키 없이 시작할 수 있습니다. 서비스로 제공할 때는 AGPL 조건을 확인하세요.</p>
-      <div class="meta"><span class="badge">AGPL-3.0</span><span class="badge">GPU 불필요 (제공자 API에 따라 비용)</span></div>
-      <div class="tags"><span class="tag">AI 에이전트 편집</span><span class="tag">자동 제작 파이프라인</span><span class="tag">자막·내레이션</span></div>
-    </article>
-    <article class="card" data-cat="edit" data-search="pixelle-video aidc-ai/pixelle-video 주제 하나를 입력하면 대본 작성, 이미지·영상 생성, 음성 합성, 배경음악, 자막까지 자동으로 붙여 쇼츠를 완성하는 엔진입니다. comfyui 워크플로 기반이라 로컬 모델로 완전 무료 운용도 가능합니다. windows 올인원 패키지가 있어 설치가 쉽습니다. apache-2.0이라 상업 이용이 자유롭습니다. 주제→쇼츠 자동 tts·bgm 템플릿">
-      <div class="num">14</div>
-      <h2>Pixelle-Video</h2>
-      <a class="repo" href="https://github.com/AIDC-AI/Pixelle-Video" target="_blank" rel="noopener">AIDC-AI/Pixelle-Video ↗</a>
-      <p>주제 하나를 입력하면 대본 작성, 이미지·영상 생성, 음성 합성, 배경음악, 자막까지 자동으로 붙여 쇼츠를 완성하는 엔진입니다. ComfyUI 워크플로 기반이라 로컬 모델로 완전 무료 운용도 가능합니다. Windows 올인원 패키지가 있어 설치가 쉽습니다. Apache-2.0이라 상업 이용이 자유롭습니다.</p>
-      <div class="meta"><span class="badge">Apache-2.0</span><span class="badge">로컬 ComfyUI 시 VRAM 6GB+ / API 가능</span></div>
-      <div class="tags"><span class="tag">주제→쇼츠 자동</span><span class="tag">TTS·BGM</span><span class="tag">템플릿</span></div>
-    </article>
-    <article class="card" data-cat="edit" data-search="toonflow hbai-ltd/toonflow-app 소설·대본을 ai 숏드라마와 모션코믹으로 만드는 오픈소스 제작 플랫폼입니다. 대본, 스토리보드, 캐릭터·장면 소재, 영상 컷을 하나의 무한 캔버스에서 연결해 관리합니다. windows·macos·android 클라이언트와 docker 배포를 지원합니다. 연결하는 모델 api에 따라 비용이 들 수 있습니다. ai 숏드라마 웹툰·모션코믹 무한 캔버스">
-      <div class="num">15</div>
-      <h2>Toonflow</h2>
-      <a class="repo" href="https://github.com/HBAI-Ltd/Toonflow-app" target="_blank" rel="noopener">HBAI-Ltd/Toonflow-app ↗</a>
-      <p>소설·대본을 AI 숏드라마와 모션코믹으로 만드는 오픈소스 제작 플랫폼입니다. 대본, 스토리보드, 캐릭터·장면 소재, 영상 컷을 하나의 무한 캔버스에서 연결해 관리합니다. Windows·macOS·Android 클라이언트와 Docker 배포를 지원합니다. 연결하는 모델 API에 따라 비용이 들 수 있습니다.</p>
-      <div class="meta"><span class="badge">MIT (최신 버전)</span><span class="badge">GPU 불필요 (모델 API 비용 가능)</span></div>
-      <div class="tags"><span class="tag">AI 숏드라마</span><span class="tag">웹툰·모션코믹</span><span class="tag">무한 캔버스</span></div>
-    </article>
-    <article class="card" data-cat="tool" data-search="wangp deepbeepmeep/wangp &#x27;gpu 빈곤층을 위한&#x27; 영상생성 앱으로, wan·ltx·hunyuan·longcat 등 최신 오픈 모델들을 4gb 그래픽카드에서도 돌릴 수 있게 최적화했습니다. 모델마다 따로 설치할 필요 없이 한 앱에서 골라 쓸 수 있습니다. 개인 pc에서 로컬로 쓰는 것은 무료입니다. 사양이 낮거나 설치가 귀찮다면 최고의 선택지입니다. 저사양 최적화 다수 모델 통합 원클릭 실행">
-      <div class="num">16</div>
-      <h2>WanGP</h2>
-      <a class="repo" href="https://github.com/deepbeepmeep/WanGP" target="_blank" rel="noopener">deepbeepmeep/WanGP ↗</a>
-      <p>&#x27;GPU 빈곤층을 위한&#x27; 영상생성 앱으로, Wan·LTX·Hunyuan·LongCat 등 최신 오픈 모델들을 4GB 그래픽카드에서도 돌릴 수 있게 최적화했습니다. 모델마다 따로 설치할 필요 없이 한 앱에서 골라 쓸 수 있습니다. 개인 PC에서 로컬로 쓰는 것은 무료입니다. 사양이 낮거나 설치가 귀찮다면 최고의 선택지입니다.</p>
-      <div class="meta"><span class="badge">자체 라이선스 (로컬 무료 사용)</span><span class="badge">VRAM 4GB부터 가능</span></div>
-      <div class="tags"><span class="tag">저사양 최적화</span><span class="tag">다수 모델 통합</span><span class="tag">원클릭 실행</span></div>
-    </article>
-    <article class="card" data-cat="model" data-search="longcat-video meituan-longcat/longcat-video 메이투안의 13.6b 영상생성 모델로, 짧은 클립을 이어붙여 분 단위 긴 영상을 만드는 데 강합니다. 텍스트→영상, 이미지→영상, 영상 이어가기를 하나의 모델로 지원합니다. mit 라이선스라 상업 이용이 자유롭습니다. 모델이 커서 고사양 그래픽카드가 필요합니다. 긴 영상 영상 이어붙이기 720p 30fps">
-      <div class="num">17</div>
-      <h2>LongCat-Video</h2>
-      <a class="repo" href="https://github.com/meituan-longcat/LongCat-Video" target="_blank" rel="noopener">meituan-longcat/LongCat-Video ↗</a>
-      <p>메이투안의 13.6B 영상생성 모델로, 짧은 클립을 이어붙여 분 단위 긴 영상을 만드는 데 강합니다. 텍스트→영상, 이미지→영상, 영상 이어가기를 하나의 모델로 지원합니다. MIT 라이선스라 상업 이용이 자유롭습니다. 모델이 커서 고사양 그래픽카드가 필요합니다.</p>
-      <div class="meta"><span class="badge">MIT</span><span class="badge">VRAM 고사양 (13.6B)</span></div>
-      <div class="tags"><span class="tag">긴 영상</span><span class="tag">영상 이어붙이기</span><span class="tag">720p 30fps</span></div>
-    </article>
-    <article class="card" data-cat="model" data-search="step-video-t2v stepfun-ai/step-video-t2v stepfun의 30b 대형 텍스트→영상 모델로, 최대 204프레임의 긴 클립을 생성합니다. 공개 당시 오픈 모델 중 최고 수준 품질로 평가받았습니다. mit 라이선스라 상업 이용이 자유롭습니다. 다만 vram 약 80gb가 필요해 서버급 gpu나 클라우드가 사실상 필수입니다. 30b 대형 204프레임 고품질">
-      <div class="num">18</div>
-      <h2>Step-Video-T2V</h2>
-      <a class="repo" href="https://github.com/stepfun-ai/Step-Video-T2V" target="_blank" rel="noopener">stepfun-ai/Step-Video-T2V ↗</a>
-      <p>StepFun의 30B 대형 텍스트→영상 모델로, 최대 204프레임의 긴 클립을 생성합니다. 공개 당시 오픈 모델 중 최고 수준 품질로 평가받았습니다. MIT 라이선스라 상업 이용이 자유롭습니다. 다만 VRAM 약 80GB가 필요해 서버급 GPU나 클라우드가 사실상 필수입니다.</p>
-      <div class="meta"><span class="badge">MIT</span><span class="badge">VRAM 약 80GB (서버급)</span></div>
-      <div class="tags"><span class="tag">30B 대형</span><span class="tag">204프레임</span><span class="tag">고품질</span></div>
-    </article>
-    <article class="card" data-cat="model" data-search="kandinsky video 5.0 kandinskylab/kandinsky-5 kandinsky lab의 이미지·영상 생성 모델 패밀리로, 가벼운 video lite 2b와 고품질 video pro 19b가 있습니다. 최대 10초 영상을 텍스트나 이미지에서 생성합니다. 작은 lite 모델은 사양 부담이 적어 테스트하기 좋습니다. 상업 이용 전에는 저장소 라이선스를 확인하세요. lite·pro 라인업 10초 영상 이미지+영상">
-      <div class="num">19</div>
-      <h2>Kandinsky Video 5.0</h2>
-      <a class="repo" href="https://github.com/kandinskylab/kandinsky-5" target="_blank" rel="noopener">kandinskylab/kandinsky-5 ↗</a>
-      <p>Kandinsky Lab의 이미지·영상 생성 모델 패밀리로, 가벼운 Video Lite 2B와 고품질 Video Pro 19B가 있습니다. 최대 10초 영상을 텍스트나 이미지에서 생성합니다. 작은 Lite 모델은 사양 부담이 적어 테스트하기 좋습니다. 상업 이용 전에는 저장소 라이선스를 확인하세요.</p>
-      <div class="meta"><span class="badge">저장소 라이선스 확인 필요</span><span class="badge">Lite 2B는 저사양 가능 / Pro 19B 고사양</span></div>
-      <div class="tags"><span class="tag">Lite·Pro 라인업</span><span class="tag">10초 영상</span><span class="tag">이미지+영상</span></div>
-    </article>
-    <article class="card" data-cat="model" data-search="helios pku-yuangroup/helios 베이징대 연구팀의 14b 실시간 긴 영상 생성 모델로, h100 한 장에서 초당 약 19.5프레임 생성을 달성했습니다. 텍스트→영상, 이미지→영상, 영상→영상을 하나의 모델로 지원합니다. apache-2.0이라 상업 이용이 자유롭습니다. 소비자용 pc 설치 튜토리얼도 공개돼 있습니다. 실시간 생성 분 단위 긴 영상 14b">
-      <div class="num">20</div>
-      <h2>Helios</h2>
-      <a class="repo" href="https://github.com/PKU-YuanGroup/Helios" target="_blank" rel="noopener">PKU-YuanGroup/Helios ↗</a>
-      <p>베이징대 연구팀의 14B 실시간 긴 영상 생성 모델로, H100 한 장에서 초당 약 19.5프레임 생성을 달성했습니다. 텍스트→영상, 이미지→영상, 영상→영상을 하나의 모델로 지원합니다. Apache-2.0이라 상업 이용이 자유롭습니다. 소비자용 PC 설치 튜토리얼도 공개돼 있습니다.</p>
-      <div class="meta"><span class="badge">Apache-2.0</span><span class="badge">H100 권장 (소비자 PC 튜토리얼 있음)</span></div>
-      <div class="tags"><span class="tag">실시간 생성</span><span class="tag">분 단위 긴 영상</span><span class="tag">14B</span></div>
-    </article>
-</main>
-<div class="empty" id="empty">검색 결과가 없습니다.</div>
+
+<main class="grid" id="grid" aria-live="polite"></main>
+<div class="empty" id="empty">조건에 맞는 프로젝트가 없습니다. 검색어나 필터를 지워 보세요.</div>
+<div class="moreRow" id="moreRow"></div>
+<section class="rising" id="risingSec" hidden>
+  <h3>🆕 신규 급상승 후보 (다음 업데이트 검토용)</h3>
+  <div class="risingList" id="risingList"></div>
+</section>
+
 <footer>
-<p>⚠️ 라이선스와 필요 사양은 2026년 12월 기준 공개 정보로 정리했습니다. 상업적으로 사용하기 전에는 각 저장소의 라이선스 원문을 반드시 확인하세요. 특히 HunyuanVideo-1.5는 한국 사용이 라이선스에서 제외돼 있습니다.</p>
+  <p>⚠️ 라이선스·사양은 GitHub API와 각 저장소 공개 정보를 기준으로 정리한 참고값입니다. 상업적으로 사용하기 전에는 각 저장소의 라이선스 원문과 실제 요구 사양을 반드시 확인하세요. HunyuanVideo 계열은 라이선스가 한국·EU·영국을 제외합니다.</p>
+  <p id="footMeta" style="margin-top:8px"></p>
 </footer>
+
+<script src="data/projects.js"></script>
 <script>
-const q=document.getElementById('q'),cards=[...document.querySelectorAll('.card')],empty=document.getElementById('empty');
-let filter='all';
-function apply(){
-  const kw=q.value.trim().toLowerCase();let shown=0;
-  cards.forEach(c=>{
-    const ok=(filter==='all'||c.dataset.cat===filter)&&(!kw||c.dataset.search.includes(kw));
-    c.style.display=ok?'':'none';if(ok)shown++;
-  });
-  empty.style.display=shown?'none':'block';
-}
-q.addEventListener('input',apply);
-document.querySelectorAll('.fbtn').forEach(b=>b.addEventListener('click',()=>{
-  document.querySelectorAll('.fbtn').forEach(x=>x.classList.remove('active'));
-  b.classList.add('active');filter=b.dataset.f;apply();
-}));
+(function(){
+  const DATA = window.FREE_VIDEO_DATA || {projects:[], categories:[], updatedAt:"—"};
+  const CATS = ["영상생성 모델","실행 도구·UI","자동 제작·편집","립싱크·모션·캐릭터","화질·보간·편집보조"];
+  const projects = DATA.projects || [];
+  const $ = id => document.getElementById(id);
+  $("updatedAt").textContent = DATA.updatedAt || "—";
+
+  // ---------- state ----------
+  const state = { q:"", cat:"all", tags:new Set(), limit:20 };
+  try { const l = parseInt(localStorage.getItem("fvg_limit")||"",10); if([20,50,100].includes(l)) state.limit=l; } catch(e){}
+
+  // ---------- helpers ----------
+  const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const fmt = n => Number(n).toLocaleString("ko-KR");
+  const pad3 = n => String(n).padStart(3,"0");
+  function commClass(c){
+    if(/비상업|제외|주의/.test(c)) return "comm-warn";
+    if(/확인 필요|조건부|한정/.test(c)) return "comm-cond";
+    return "comm-ok";
+  }
+  const searchBlob = p => [p.name,p.repo,p.summary,p.description,p.license,p.category,(p.hashtags||[]).join(" "),
+    p.labels&&p.labels.license, p.labels&&p.labels.spec, p.labels&&p.labels.commercial].filter(Boolean).join(" ").toLowerCase();
+
+  // ---------- category tabs ----------
+  const catCounts = {}; projects.forEach(p=>catCounts[p.category]=(catCounts[p.category]||0)+1);
+  const catRow = $("catRow");
+  function catBtn(key,label,count){
+    const b=document.createElement("button");
+    b.className="fbtn"+(state.cat===key?" active":""); b.dataset.cat=key;
+    b.innerHTML = esc(label)+" <b>"+count+"</b>";
+    b.addEventListener("click",()=>{ state.cat=key; render(); });
+    return b;
+  }
+  function renderCats(){
+    catRow.innerHTML="";
+    catRow.appendChild(catBtn("all","전체",projects.length));
+    CATS.forEach(c=>{ if(catCounts[c]) catRow.appendChild(catBtn(c,c,catCounts[c])); });
+  }
+
+  // ---------- hashtag counts ----------
+  const tagCounts = {};
+  projects.forEach(p=>(p.hashtags||[]).forEach(t=>tagCounts[t]=(tagCounts[t]||0)+1));
+  const topTags = Object.keys(tagCounts).sort((a,b)=>tagCounts[b]-tagCounts[a]||a.localeCompare(b,"ko")).slice(0,18);
+  const tagRow = $("tagRow");
+  function renderTagBar(){
+    tagRow.innerHTML="";
+    const lab=document.createElement("span"); lab.className="lab"; lab.textContent="# 인기 해시태그"; tagRow.appendChild(lab);
+    topTags.forEach(t=>{
+      const b=document.createElement("button");
+      b.className="tbtn"+(state.tags.has(t)?" active":""); b.dataset.tag=t;
+      b.innerHTML=esc(t)+'<span class="n">'+tagCounts[t]+'</span>';
+      b.addEventListener("click",()=>toggleTag(t));
+      tagRow.appendChild(b);
+    });
+    if(state.tags.size){
+      const rb=document.createElement("button"); rb.className="resetBtn"; rb.textContent="✕ 해시태그 초기화";
+      rb.addEventListener("click",()=>{ state.tags.clear(); render(); });
+      tagRow.appendChild(rb);
+    }
+  }
+  function toggleTag(t){ if(state.tags.has(t)) state.tags.delete(t); else state.tags.add(t); state.limit = Math.max(state.limit,20); render(); }
+
+  // ---------- card creation (all 100 rendered once) ----------
+  const grid = $("grid");
+  let cardEls = [];
+  function buildCards(){
+    grid.innerHTML="";
+    cardEls = projects.map(p=>{
+      const el=document.createElement("article");
+      el.className="card"; el.dataset.rank=p.rank; el.dataset.repo=p.repo;
+      const rankCls = p.rank===1?" top top1": (p.rank<=3?" top":"");
+      const tagsHtml=(p.hashtags||[]).map(t=>'<button class="tagBtn" data-tag="'+esc(t)+'" aria-label="'+esc(t)+' 필터">'+esc(t)+'</button>').join("");
+      const L=p.labels||{};
+      const delta = p.starDelta ? '<span class="delta" title="직전 대비 스타 증감">▲'+fmt(p.starDelta)+'</span>' : "";
+      el.innerHTML =
+        '<div class="cardTop">'+
+          '<span class="rank'+rankCls+'">'+pad3(p.rank)+'</span>'+
+          '<span class="catBadge">'+esc(p.category)+'</span>'+
+          '<span class="stars" title="GitHub 스타 수">★ '+fmt(p.stars)+delta+'</span>'+
+        '</div>'+
+        '<h2>'+esc(p.name)+'</h2>'+
+        '<a class="repo" href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer">'+esc(p.repo)+' ↗</a>'+
+        '<p class="summary">'+esc(p.summary)+'</p>'+
+        '<div class="labels">'+
+          '<span class="badge lic"><span class="ico">⚖️</span>'+esc(L.license||p.license||"확인 필요")+'</span>'+
+          '<span class="badge spec"><span class="ico">🖥️</span>'+esc(L.spec||"사양 확인")+'</span>'+
+          '<span class="badge '+commClass(L.commercial||"")+'"><span class="ico">💼</span>'+esc(L.commercial||"라이선스 확인 필요")+'</span>'+
+        '</div>'+
+        '<div class="tags">'+tagsHtml+'</div>';
+      el.querySelectorAll(".tagBtn").forEach(b=>b.addEventListener("click",()=>toggleTag(b.dataset.tag)));
+      el._blob = searchBlob(p);
+      grid.appendChild(el);
+      return el;
+    });
+  }
+
+  function applyFilter(){
+    const kw = state.q.trim().toLowerCase();
+    const terms = kw ? kw.split(/\s+/).filter(Boolean) : [];
+    let shown=0;
+    projects.forEach((p,i)=>{
+      const el=cardEls[i];
+      const okCat = state.cat==="all" || p.category===state.cat;
+      const okKw = terms.every(t=>el._blob.includes(t));
+      const okTag = [...state.tags].every(t=>(p.hashtags||[]).includes(t));
+      const ok = okCat && okKw && okTag;
+      el._ok = ok;
+      if(ok){ shown++; el.style.display = shown<=state.limit ? "" : "none"; }
+      else el.style.display="none";
+    });
+    $("status").innerHTML = "표시 <b>"+Math.min(shown,state.limit)+"</b> / 조건에 맞음 "+shown+" · 전체 "+projects.length;
+    $("empty").style.display = shown ? "none" : "block";
+    $("moreRow").textContent = shown > state.limit ? "스크롤 아래로 — [50개]·[100개]를 누르면 더 많이 표시합니다. (현재 "+state.limit+"개까지 표시)" : "";
+    $("resetBtn").hidden = !(state.cat!=="all" || state.q.trim() || state.tags.size);
+    document.querySelectorAll(".cbtn").forEach(b=>b.classList.toggle("active", Number(b.dataset.limit)===state.limit));
+    document.querySelectorAll("#catRow .fbtn").forEach(b=>b.classList.toggle("active", b.dataset.cat===state.cat));
+    document.querySelectorAll("#tagRow .tbtn").forEach(b=>b.classList.toggle("active", state.tags.has(b.dataset.tag)));
+    document.querySelectorAll(".tagBtn").forEach(b=>b.classList.toggle("active", state.tags.has(b.dataset.tag)));
+  }
+
+  function render(){
+    renderCats(); renderTagBar(); applyFilter();
+  }
+
+  // ---------- events ----------
+  $("q").addEventListener("input", e=>{ state.q = e.target.value; applyFilter(); });
+  document.querySelectorAll(".cbtn").forEach(b=>b.addEventListener("click",()=>{
+    state.limit = Number(b.dataset.limit);
+    try{ localStorage.setItem("fvg_limit", String(state.limit)); }catch(e){}
+    applyFilter();
+  }));
+  $("resetBtn").addEventListener("click",()=>{ state.q=""; state.cat="all"; state.tags.clear(); $("q").value=""; render(); });
+
+  // ---------- rising candidates ----------
+  const rising = (DATA.rising||[]).filter(r=>r && r.repo && !projects.some(p=>p.repo===r.repo));
+  if(rising.length){
+    $("risingSec").hidden = false;
+    $("risingList").innerHTML = rising.map(r=>'<a class="risingItem" href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer"><b>'+esc(r.repo)+'</b><span>★ '+fmt(r.stars||0)+'</span></a>').join("");
+  }
+  $("footMeta").textContent = "데이터 출처: GitHub REST API (stars·license·pushed_at 실측) · 마지막 업데이트 "+(DATA.updatedAt||"—")+" · 업데이트 주기 "+(DATA.updateCycle||"3일 주기 자동 업데이트");
+
+  buildCards();
+  render();
+})();
 </script>
 </body>
 </html>
